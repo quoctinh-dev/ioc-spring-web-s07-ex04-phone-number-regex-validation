@@ -1,0 +1,55 @@
+### CREATED CANDIDATE
+POST localhost:8080/api/candidates
+Content-Type: application/json
+
+{
+    "fullName": "Nguyễn Quốc Tịnh",
+    "email": "qt1911@gmail.com",
+    "age": 21,
+    "yearsOfExperience": 2
+}
+
+### CREATED CANDIDATE FAIL
+POST localhost:8080/api/candidates
+Content-Type: application/json
+
+{
+  "age": 21,
+  "yearsOfExperience": 2
+}
+
+### TEST UPDATE CANDIDATE - FAIL (Lỗi Form Data)
+PUT http://localhost:8080/api/candidates/update/1
+Content-Type: application/x-www-form-urlencoded
+
+address=&bio=Đây là một đoạn giới thiệu bản thân cực kỳ dài, dài lê thê lết thết để cố tình vượt qua con số hai trăm ký tự mà hệ thống đã quy định. Mục đích của việc viết dài như thế này là để xem thằng Spring Boot và cái annotation Size max 200 của mình có thực sự hoạt động bắt lỗi chính xác hay không.
+
+### TEST UPDATE CANDIDATE - SUCCESS (Dữ liệu hợp lệ)
+PUT http://localhost:8080/api/candidates/update/1
+Content-Type: application/x-www-form-urlencoded
+
+address=123 Đường Trần Hưng Đạo, Quận 1, TP.HCM&bio=Tôi là một lập trình viên Java Spring Boot đam mê học hỏi.
+
+### TEST CREATE CANDIDATE - FAIL (Số điện thoại sai định dạng)
+POST http://localhost:8080/api/candidates
+Content-Type: application/json
+
+{
+  "fullName": "Nguyễn Quốc Tịnh",
+  "email": "qt1911@gmail.com",
+  "age": 21,
+  "yearsOfExperience": 2,
+  "phone": "1234"
+}
+
+### TEST CREATE CANDIDATE - SUCCESS (Số điện thoại chuẩn)
+POST http://localhost:8080/api/candidates
+Content-Type: application/json
+
+{
+  "fullName": "Nguyễn Quốc Tịnh",
+  "email": "qt1911@gmail.com",
+  "age": 21,
+  "yearsOfExperience": 2,
+  "phone": "0987654321"
+}
